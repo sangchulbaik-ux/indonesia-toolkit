@@ -412,6 +412,73 @@
     margin-top: 6px;
   }
 
+  .job-intro {
+    font-size: 13px;
+    color: var(--quiet);
+    line-height: 1.5;
+    margin: 0 0 2px;
+  }
+  .job-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .job-item {
+    display: block;
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 12px 14px;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .job-item:active { transform: scale(.99); opacity: .85; }
+  .job-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+  .job-cat {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--amber);
+    background: var(--amber-bg);
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .job-cat-red { color: var(--red); background: var(--red-bg); }
+  .job-date {
+    font-size: 12px;
+    color: var(--quiet);
+    white-space: nowrap;
+  }
+  .job-title {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.35;
+    color: var(--text);
+  }
+  .job-meta {
+    font-size: 13px;
+    color: var(--text);
+    margin-top: 3px;
+    line-height: 1.45;
+  }
+  .job-note {
+    font-size: 12px;
+    color: var(--quiet);
+    margin-top: 3px;
+    line-height: 1.5;
+  }
+  .job-src {
+    font-size: 12px;
+    color: var(--faint);
+    margin-top: 5px;
+  }
+
   .page-foot {
     font-size: 12px;
     color: var(--faint);
@@ -791,13 +858,106 @@
         <h2 class="card-title">4. 인니 한인·건설 일자리 연결</h2>
         <span class="badge badge-amber">매칭·공고</span>
       </div>
-      <div class="info-row">
-        <div>
-          <div class="info-name">건설·현장 인력 구인/구직</div>
-          <div class="info-desc">현장소장·공무·안전(K3)·감리·자재/구매·통역 공고 모음</div>
-        </div>
-        <div class="info-val" style="color:var(--amber);">모집 준비</div>
+      <p class="job-intro">공개 게시판에서 <strong>2026-12-26(토) 기준 구인중</strong>으로 확인된 공고입니다. 지원·문의는 각 공고 원문에서 확인하세요. (게시일·마감은 출처 표기 기준이며 조기 마감될 수 있습니다)</p>
+
+      <div class="section-label">건설·현장</div>
+      <div class="job-list">
+        <a class="job-item" href="https://www.indoweb.org/love/bbs/board.php?bo_table=job_company&amp;wr_id=19851" target="_blank" rel="noopener noreferrer">
+          <div class="job-top"><span class="job-cat">건설</span><span class="job-date">게시 2026-11-24</span></div>
+          <div class="job-title">PT SHINSUNG ENC INDONESIA (신성이엔지) — 현장 관리·공사관리</div>
+          <div class="job-meta">클린룸·산업설비 건설 · 인도네시아·말레이시아 · 마감 수시 접수</div>
+          <div class="job-note">현장 공사 전반·공정·협력업체 관리, 기성·물량 검토(공무). 공학계열 대졸·영어 가능자. ※ 공고 본문상 현장 근무지는 말레이시아.</div>
+          <div class="job-src">인도웹 구인-업체 · 구인중 · 원문 보기 ↗</div>
+        </a>
+        <a class="job-item" href="https://www.indoweb.org/love/bbs/board.php?bo_table=job_company&amp;wr_id=19831" target="_blank" rel="noopener noreferrer">
+          <div class="job-top"><span class="job-cat">건설</span><span class="job-date">게시 2026-10-15</span></div>
+          <div class="job-title">PT.Glori Teknis Jaya — 현장소장 (00명)</div>
+          <div class="job-meta">종합 건설업 · 자바베카 공단 내 · 마감 수시 접수</div>
+          <div class="job-note">건설현장 전반 총괄(공정·인력·품질·안전), 견적·도면, 원가·예산 관리. 전문대졸 이상, 인니어 중급 이상 우대.</div>
+          <div class="job-src">인도웹 구인-업체 · 구인중 · 원문 보기 ↗</div>
+        </a>
+        <a class="job-item" href="https://www.indoweb.org/love/bbs/board.php?bo_table=job_company&amp;wr_id=19855" target="_blank" rel="noopener noreferrer">
+          <div class="job-top"><span class="job-cat">건설·공간기획</span><span class="job-date">게시 2026-12-04</span></div>
+          <div class="job-title">PT. Daewoong Bio Indonesia — 공간기획팀 (건축·인테리어)</div>
+          <div class="job-meta">부동산 개발·건설·공간기획 · 발리 끄로보깐 · 마감 수시 접수</div>
+          <div class="job-note">건축·인테리어 프로젝트 공간설계 기준·RFP·설계사/시공사 관리. 경력 8년 이상, 포트폴리오 필수, CAD·SketchUp.</div>
+          <div class="job-src">인도웹 구인-업체 · 구인중 · 원문 보기 ↗</div>
+        </a>
+        <a class="job-item" href="https://www.indoweb.org/love/bbs/board.php?bo_table=job_company&amp;wr_id=19862" target="_blank" rel="noopener noreferrer">
+          <div class="job-top"><span class="job-cat">건자재</span><span class="job-date">게시 2026-12-18</span></div>
+          <div class="job-title">PT. DAELIM DOBIDOS INDONESIA — 영업관리</div>
+          <div class="job-meta">건자재 판매·유통 (대림통상 현지법인) · BSD, Tangerang · 마감 채용 시까지</div>
+          <div class="job-note">F&amp;B·렌탈 제품 영업 관리, 신규 거래처 발굴·프로모션·매출/재고 관리. 인도네시아어 필수(비즈니스), 35세 미만 우대.</div>
+          <div class="job-src">인도웹 구인-업체 · 구인중 · 원문 보기 ↗</div>
+        </a>
       </div>
+
+      <div class="section-label">제조·관리</div>
+      <div class="job-list">
+        <a class="job-item" href="https://www.indoweb.org/love/bbs/board.php?bo_table=job_company&amp;wr_id=19865" target="_blank" rel="noopener noreferrer">
+          <div class="job-top"><span class="job-cat">의류·봉제</span><span class="job-date">게시 2026-12-23</span></div>
+          <div class="job-title">PT. HANSAE INDONESIA SUKSES (한세 실업) — 영업팀원 (원단 소싱)</div>
+          <div class="job-meta">북부 자카르타 끌라빠가딩 영업법인 · 마감 2027-01-14</div>
+          <div class="job-note">의류 생산용 원단 소싱·발주·원가 관리, 바이어·원단업체 소통. 대졸 이상, 한국 벤더 영업 경력 5년 이상 우대.</div>
+          <div class="job-src">인도웹 구인-업체 · 구인중 · 원문 보기 ↗</div>
+        </a>
+        <a class="job-item" href="https://www.indoweb.org/love/bbs/board.php?bo_table=job_company&amp;wr_id=19866" target="_blank" rel="noopener noreferrer">
+          <div class="job-top"><span class="job-cat">섬유·Garment</span><span class="job-date">게시 2026-12-25</span></div>
+          <div class="job-title">PT.DAENONG GLOBAL — 영업(팀장급)</div>
+          <div class="job-meta">제조업(섬유·Garment) · 인도네시아 수방 · 마감 채용 시 마감</div>
+          <div class="job-note">영업 전반, 바이어 직접 소통·개발·가격·오더 진행. 동종업계 경험, 영어·인니어 가능자.</div>
+          <div class="job-src">인도웹 구인-업체 · 구인중 · 원문 보기 ↗</div>
+        </a>
+        <a class="job-item" href="https://www.indoweb.org/love/bbs/board.php?bo_table=job_company&amp;wr_id=19863" target="_blank" rel="noopener noreferrer">
+          <div class="job-top"><span class="job-cat">제조</span><span class="job-date">게시 2026-12-18</span></div>
+          <div class="job-title">PT EUNSUNG (은성산업 인니법인) — 생산관리</div>
+          <div class="job-meta">FFC 케이블 제조 · Cikarang(찌까랑) · 마감 수시 접수</div>
+          <div class="job-note">생산 및 품질 생산관리. 대졸, 인도네시아어 능통·컴퓨터 능숙·유경험자 우대.</div>
+          <div class="job-src">인도웹 구인-업체 · 구인중 · 원문 보기 ↗</div>
+        </a>
+        <a class="job-item" href="https://www.indoweb.org/love/bbs/board.php?bo_table=job_company&amp;wr_id=19859" target="_blank" rel="noopener noreferrer">
+          <div class="job-top"><span class="job-cat">제조·영업</span><span class="job-date">게시 2026-12-11</span></div>
+          <div class="job-title">PT.TEKARINDO SEJAHTERA — 영업 관리 1명</div>
+          <div class="job-meta">폼테이프·이형지·포장재 제조 · JAMBE, TANGERANG · 마감 수시 접수</div>
+          <div class="job-note">거래처 영업 관리 및 보조. 45세 미만, 대졸 이상, 주택·출퇴근 차량 지원.</div>
+          <div class="job-src">인도웹 구인-업체 · 구인중 · 원문 보기 ↗</div>
+        </a>
+      </div>
+
+      <div class="section-label">사무·영업·통역</div>
+      <div class="job-list">
+        <a class="job-item" href="https://jiks.org/jiks/notices?postId=8029&amp;type=elementary" target="_blank" rel="noopener noreferrer">
+          <div class="job-top"><span class="job-cat job-cat-red">마감 임박 ~12-27</span><span class="job-date">재공고 2026-12-14</span></div>
+          <div class="job-title">자카르타한국학교 (JIKS) — 회계·세무 담당 행정직원 1명</div>
+          <div class="job-meta">학교 행정 · 자카르타 동부 Ceger · 마감 2026-12-27(일)</div>
+          <div class="job-note">예산·결산, 재무제표, 법인세·부가세·원천세 신고, 세무조사 대응. 회계·세무 실무 경력 5년 이상, D3 이상.</div>
+          <div class="job-src">자카르타한국학교 공식 홈페이지 재공고 · 원문 보기 ↗</div>
+        </a>
+        <a class="job-item" href="https://www.pagi.co.id/bbs/board.php?bo_table=recruit&amp;wr_id=3711" target="_blank" rel="noopener noreferrer">
+          <div class="job-top"><span class="job-cat">통역(단기)</span><span class="job-date">게시 2026-12-16</span></div>
+          <div class="job-title">(주)월드번역통역 — 영어↔한국어 비즈니스 미팅 순차통역 (2027-01-07)</div>
+          <div class="job-meta">자카르타 Sunter Agung, Kemayoran · 마감 적합자 선정 시까지 · 통역료 40만원</div>
+          <div class="job-note">2027-01-07(목) 10:30~18:00 비즈니스 미팅 순차통역. 영어·한국어 통역 가능자, 자카르타 또는 인근 거주자.</div>
+          <div class="job-src">파기 신문 구인·구직(12-16) / 농끄롱(12-17) · 원문 보기 ↗</div>
+        </a>
+        <a class="job-item" href="https://www.pagi.co.id/bbs/board.php?bo_table=recruit&amp;wr_id=3710" target="_blank" rel="noopener noreferrer">
+          <div class="job-top"><span class="job-cat">프리랜서</span><span class="job-date">게시 2026-11-03</span></div>
+          <div class="job-title">캐럿글로벌 — 자카르타 주재원 생활 정착 지원 프리랜서 (한국어·인니어)</div>
+          <div class="job-meta">자카르타 · 마감 미정(모집중)</div>
+          <div class="job-note">중고차 계약 지원, 공항 픽업, 계좌 개설 동행, 통신사 가입·병원 안내 등. 한국어·인도네시아어 모두 원활한 분.</div>
+          <div class="job-src">파기 신문 구인·구직(11-03) / 농끄롱 구인중(11-05) · 원문 보기 ↗</div>
+        </a>
+        <a class="job-item" href="https://www.indoweb.org/love/bbs/board.php?bo_table=job_company&amp;wr_id=19864" target="_blank" rel="noopener noreferrer">
+          <div class="job-top"><span class="job-cat">K뷰티·유통</span><span class="job-date">게시 2026-12-21</span></div>
+          <div class="job-title">PT Fast Beauty Indonesia — K뷰티 신입사원 (B2C·B2B)</div>
+          <div class="job-meta">자카르타 남부 Fatmawati · 마감 2027-01-15 (조기 마감 가능)</div>
+          <div class="job-note">틱톡샵·쇼피 이커머스 운영 또는 유통 거래처 관리. 대졸 이상, 비자(KITAS/IMTA)·연 1회 한국 왕복 항공권 지원.</div>
+          <div class="job-src">인도웹 구인-업체 · 구인중 · 원문 보기 ↗</div>
+        </a>
+      </div>
+
+      <p class="footnote">게시판 상태는 2026-12-26(토) 조회 기준입니다. 출처: 인도웹(indoweb.org/love) 구인-업체 · 파기(pagi.co.id) 구인·구직 · 농끄롱(nongkrong.co.id) · 자카르타한국학교(jiks.org). 개인 연락처는 싣지 않았으니 지원은 원문에서 하세요.</p>
+
       <div class="info-row">
         <div>
           <div class="info-name">수익 모델 (기업 등록·소개)</div>
@@ -805,13 +965,13 @@
         </div>
         <div class="info-val" style="color:var(--quiet);">수수료·등록비</div>
       </div>
-      <div class="cta-note">구인·구직 공고 모집 준비 중</div>
+      <div class="cta-note">공고는 2026-12-26(토) 기준 확인분</div>
     </div>
   </section>
 
   <footer class="page-foot">
     <p>본 페이지는 공개 정보를 정리한 참고용 자료이며, 법률·세무·송금 자문이 아닙니다. 법규·환율·수수료는 공식 기관과 서비스에서 최신 내용을 확인하세요.</p>
-    <p>출처: Currency.Wiki·XE·Wise(환율 참고), Apple Weather(날씨), 주인도네시아 대한민국 대사관(연락처)</p>
+    <p>출처: Currency.Wiki·XE·Wise(환율 참고), Apple Weather(날씨), 주인도네시아 대한민국 대사관(연락처), 인도웹·파기·농끄롱·자카르타한국학교(일자리 공고)</p>
   </footer>
 </div>
 
