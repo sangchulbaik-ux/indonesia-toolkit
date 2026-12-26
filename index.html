@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="인도네시아 자카르타 한인·건설 실전 툴킷 — 원/루피아 환율 환산기, 자카르타 우천 시간대, 건설 인허가·송금·체류 행정 체크리스트, 대사관 긴급 연락처, 한인·건설 일자리 연결 정보를 한 페이지에 정리했습니다.">
+<meta name="theme-color" content="#0F172A">
+<meta property="og:title" content="인니 실전 툴킷">
+<meta property="og:description" content="자카르타 한인·건설 실전 툴킷 — 환율 환산기, 우천 시간대, 건설·송금·생활 체크리스트, 긴급 연락처, 일자리 연결.">
+<meta property="og:type" content="website">
+<title>인니 실전 툴킷</title>
+<style>
+  :root {
+    --ground: #F6F7F9;
+    --card: #FFFFFF;
+    --fill: #F3F4F6;
+    --text: #111214;
+    --quiet: #6B7078;
+    --faint: #9AA0A8;
+    --key: #000000;
+    --on-key: #FFFFFF;
+    --green: #16794F;
+    --amber: #A15C00;
+    --red: #C62828;
+    --green-bg: rgba(22, 121, 79, .10);
+    --amber-bg: rgba(161, 92, 0, .10);
+    --red-bg: rgba(198, 40, 40, .10);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgb(255 255 255 / .07);
+      --text: #F4F5F7;
+      --quiet: #B6BAC4;
+      --faint: #7E8490;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --green: #4BD08F;
+      --amber: #F5B546;
+      --red: #FF6B6B;
+      --green-bg: rgba(75, 208, 143, .14);
+      --amber-bg: rgba(245, 181, 70, .14);
+      --red-bg: rgba(255, 107, 107, .14);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, sans-serif;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 16px 16px calc(36px + env(safe-area-inset-bottom));
+  }
+  .hero {
+    border-radius: 20px;
+    padding: 20px;
+    background: linear-gradient(135deg, #0F172A 0%, #1E3A5F 55%, #0B2545 100%);
+    color: #FFFFFF;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+  .hero-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .hero-title {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .hero-sub {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: rgb(255 255 255 / .72);
+  }
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .hero-stat {
+    background: rgb(255 255 255 / .12);
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .hero-stat-label {
+    font-size: 12px;
+    color: rgb(255 255 255 / .72);
+    margin-bottom: 4px;
+  }
+  .hero-stat-val {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .hero-stat-val span {
+    font-size: 12px;
+    font-weight: 500;
+    color: rgb(255 255 255 / .72);
+    margin-left: 3px;
+  }
+
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 16px;
+    background: var(--card);
+    padding: 5px;
+    border-radius: 999px;
+  }
+  .tab {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--quiet);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 44px;
+    padding: 0 4px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform 120ms ease-out, opacity 120ms ease-out, background 150ms ease-out;
+  }
+  .tab:active { transform: scale(.97); }
+  .tab[aria-selected="true"] {
+    background: var(--key);
+    color: var(--on-key);
+  }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .card {
+    background: var(--card);
+    border-radius: 20px;
+    padding: 18px;
+    margin-bottom: 14px;
+  }
+  .card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .card-title {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .card-meta {
+    font-size: 13px;
+    color: var(--quiet);
+  }
+  .section-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--quiet);
+    margin: 14px 0 6px;
+  }
+  .section-label:first-child { margin-top: 0; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .badge-amber { background: var(--amber-bg); color: var(--amber); }
+  .badge-green { background: var(--green-bg); color: var(--green); }
+  .badge-red { background: var(--red-bg); color: var(--red); }
+
+  .rain-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .rain-item {
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 12px 10px;
+  }
+  .rain-time {
+    font-size: 12px;
+    color: var(--quiet);
+    margin-bottom: 4px;
+  }
+  .rain-state {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+  .rain-pct {
+    font-size: 12px;
+    color: var(--quiet);
+  }
+
+  .check-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    min-height: 44px;
+    padding: 10px 4px;
+    cursor: pointer;
+    user-select: none;
+    transition: opacity 150ms ease-out, transform 120ms ease-out;
+  }
+  .check-row:active { transform: scale(.99); }
+  .check-row input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    margin: 1px 0 0;
+    border-radius: 7px;
+    border: 1.5px solid var(--quiet);
+    background: transparent;
+    position: relative;
+    cursor: pointer;
+    transition: background 140ms ease-out, border-color 140ms ease-out;
+  }
+  .check-row input[type="checkbox"]:checked {
+    background: var(--key);
+    border-color: var(--key);
+  }
+  .check-row input[type="checkbox"]:checked::after {
+    content: "";
+    position: absolute;
+    left: 6px;
+    top: 2.5px;
+    width: 6px;
+    height: 11px;
+    border: solid var(--on-key);
+    border-width: 0 2.2px 2.2px 0;
+    transform: rotate(45deg);
+  }
+  .check-text {
+    flex: 1;
+    min-width: 0;
+  }
+  .check-main {
+    font-size: 15px;
+    line-height: 1.4;
+    color: var(--text);
+  }
+  .check-sub {
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--quiet);
+    margin-top: 2px;
+  }
+  .check-row.done .check-main {
+    text-decoration: line-through;
+    color: var(--faint);
+  }
+
+  .calc-box {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .calc-field {
+    background: var(--fill);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .calc-field:focus-within {
+    box-shadow: inset 0 0 0 2px var(--key);
+  }
+  .calc-cur {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--quiet);
+    min-width: 44px;
+  }
+  .calc-input {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 24px;
+    font-weight: 700;
+    text-align: right;
+    width: 100%;
+    min-width: 0;
+    outline: none;
+  }
+  .calc-out {
+    font-size: 24px;
+    font-weight: 700;
+    text-align: right;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .calc-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 2px;
+  }
+  .chip {
+    appearance: none;
+    border: 0;
+    background: var(--fill);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 120ms ease-out;
+  }
+  .chip:active { transform: scale(.96); }
+  .chip.primary {
+    background: var(--key);
+    color: var(--on-key);
+  }
+
+  .info-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 0;
+  }
+  .info-name {
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .info-desc {
+    font-size: 13px;
+    color: var(--quiet);
+    margin-top: 3px;
+    line-height: 1.45;
+  }
+  .info-val {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    text-align: right;
+    white-space: nowrap;
+  }
+
+  .tel-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 48px;
+    padding: 10px 0;
+    text-decoration: none;
+    color: inherit;
+    transition: transform 120ms ease-out, opacity 120ms ease-out;
+  }
+  .tel-row:active { transform: scale(.98); opacity: .7; }
+  .tel-num {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--key);
+    white-space: nowrap;
+    background: var(--fill);
+    padding: 8px 12px;
+    border-radius: 999px;
+  }
+
+  .cta-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 48px;
+    border-radius: 12px;
+    background: var(--fill);
+    color: var(--quiet);
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+    padding: 8px 16px;
+    margin-top: 6px;
+  }
+
+  .page-foot {
+    font-size: 12px;
+    color: var(--faint);
+    line-height: 1.6;
+    text-align: center;
+    padding: 4px 8px 0;
+  }
+  .page-foot p { margin: 4px 0; }
+
+  .footnote {
+    font-size: 12px;
+    color: var(--quiet);
+    line-height: 1.5;
+    margin-top: 10px;
+  }
+  .footnote a { color: inherit; }
+
+  @media (min-width: 640px) {
+    .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hero { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <h1 class="hero-title">인니 실전 툴킷</h1>
+        <p class="hero-sub">자카르타 · 2026-12-26 토요일 기준</p>
+      </div>
+      <span class="badge" style="background:rgba(255,255,255,.16);color:#fff;">무료 공개판</span>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="hero-stat-label">실시간 매매기준율</div>
+        <div class="hero-stat-val">13.84<span>IDR/원</span></div>
+      </div>
+      <div class="hero-stat">
+        <div class="hero-stat-label">자카르타 오늘</div>
+        <div class="hero-stat-val">26~31°C<span>비 99%</span></div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="툴킷 메뉴">
+    <button class="tab" role="tab" id="tab-const" aria-controls="panel-const" aria-selected="true" data-tab="const">건설</button>
+    <button class="tab" role="tab" id="tab-fx" aria-controls="panel-fx" aria-selected="false" data-tab="fx">환율</button>
+    <button class="tab" role="tab" id="tab-life" aria-controls="panel-life" aria-selected="false" data-tab="life">생활</button>
+    <button class="tab" role="tab" id="tab-biz" aria-controls="panel-biz" aria-selected="false" data-tab="biz">제휴·수익</button>
+  </nav>
+
+  <!-- 탭 1: 건설 현장 -->
+  <section class="panel active" id="panel-const" role="tabpanel" aria-labelledby="tab-const">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">자카르타 오늘 우천 시간대</h2>
+        <span class="badge badge-amber">우기 작업 주의</span>
+      </div>
+      <div class="rain-grid">
+        <div class="rain-item">
+          <div class="rain-time">07~11시</div>
+          <div class="rain-state">이슬비·비</div>
+          <div class="rain-pct">강수 52~60%</div>
+        </div>
+        <div class="rain-item">
+          <div class="rain-time">12~14시</div>
+          <div class="rain-state">비·이슬비</div>
+          <div class="rain-pct">강수 46~58%</div>
+        </div>
+        <div class="rain-item">
+          <div class="rain-time">17시 이후</div>
+          <div class="rain-state">흐림(그침)</div>
+          <div class="rain-pct">강수 0%</div>
+        </div>
+      </div>
+      <p class="footnote">내일(일)·월요일도 강수 90~93% 예보. 출처: <a href="https://developer.apple.com/weatherkit/data-source-attribution/">&#xF8FF; Weather</a></p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">현장 착수·운영 체크리스트</h2>
+        <span class="card-meta" id="prog-const">0 / 6</span>
+      </div>
+
+      <div class="section-label">인허가·안전</div>
+      <label class="check-row" data-key="chk_c_pbg">
+        <input type="checkbox">
+        <span class="check-text">
+          <div class="check-main">PBG(건축허가) 및 착공 서류 확인</div>
+          <div class="check-sub">기존 IMB 대체 제도 · 용도변경·증축 시 필수</div>
+        </span>
+      </label>
+      <label class="check-row" data-key="chk_c_bpjs">
+        <input type="checkbox">
+        <span class="check-text">
+          <div class="check-main">BPJS 산재·건강보험 가입 확인</div>
+          <div class="check-sub">현장 투입 인력(정규·계약직) 누락 방지</div>
+        </span>
+      </label>
+      <label class="check-row" data-key="chk_c_k3">
+        <input type="checkbox">
+        <span class="check-text">
+          <div class="check-main">K3(안전보건) 담당자·수칙 비치</div>
+          <div class="check-sub">안전모·안전대 점검 및 우천 시 감전 예방</div>
+        </span>
+      </label>
+
+      <div class="section-label">노무·정산</div>
+      <label class="check-row" data-key="chk_c_pkwt">
+        <input type="checkbox">
+        <span class="check-text">
+          <div class="check-main">PKWT 근로계약·THR(명절상여) 반영</div>
+          <div class="check-sub">현지 인력 임금·르바란 상여 예산 별도 계상</div>
+        </span>
+      </label>
+      <label class="check-row" data-key="chk_c_tax">
+        <input type="checkbox">
+        <span class="check-text">
+          <div class="check-main">하도급 기성 기준·원천세(PPh Final) 확인</div>
+          <div class="check-sub">세금계산서(Faktur Pajak) 발행 일정 연동</div>
+        </span>
+      </label>
+
+      <div class="section-label">자재·공정</div>
+      <label class="check-row" data-key="chk_c_mat">
+        <input type="checkbox">
+        <span class="check-text">
+          <div class="check-main">우기 배수·양생·자재 방수 커버 준비</div>
+          <div class="check-sub">11~3월 집중 우기 · 수입 자재 리드타임 여유 확보</div>
+        </span>
+      </label>
+    </div>
+
+    <div class="cta-note">현장 체크 항목·법규 정보는 계속 보완 중입니다</div>
+  </section>
+
+  <!-- 탭 2: 송금·환율 -->
+  <section class="panel" id="panel-fx" role="tabpanel" aria-labelledby="tab-fx">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">KRW ↔ IDR 간편 환산기</h2>
+        <span class="card-meta" id="calc-dir-label">원 → 루피아</span>
+      </div>
+      <div class="calc-box">
+        <div class="calc-field">
+          <span class="calc-cur" id="in-cur">KRW</span>
+          <input class="calc-input" id="calc-in" type="number" inputmode="decimal" value="1000000" aria-label="변환할 금액">
+        </div>
+        <div class="calc-field">
+          <span class="calc-cur" id="out-cur">IDR</span>
+          <div class="calc-out" id="calc-out">13,836,600</div>
+        </div>
+        <div class="calc-chips">
+          <button type="button" class="chip primary" id="btn-swap">방향 바꾸기</button>
+          <button type="button" class="chip" data-preset="100000" data-mode="krw">10만원</button>
+          <button type="button" class="chip" data-preset="1000000" data-mode="krw">100만원</button>
+          <button type="button" class="chip" data-preset="5000000" data-mode="krw">500만원</button>
+          <button type="button" class="chip" data-preset="10000000" data-mode="idr">1,000만 IDR</button>
+        </div>
+      </div>
+      <p class="footnote">Currency.Wiki 실시간 1 KRW = 13.8366 IDR (12/26 09:55 WIB). 참고: XE 13.8275 IDR (09:02 WIB), Wise 13.7582 IDR. 실제 송금 시 수수료·환율 스프레드가 적용돼요.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">송금 수단 비교</h2>
+        <span class="card-meta">자주 쓰는 경로</span>
+      </div>
+      <div class="info-row">
+        <div>
+          <div class="info-name">Wise</div>
+          <div class="info-desc">중간시장 환율 적용, 수수료 투명. 소·중액 반복 송금에 유리.</div>
+        </div>
+        <div class="info-val">약 0.8~1%<br><span style="color:var(--quiet);font-weight:400;">12/16 실측 기준</span></div>
+      </div>
+      <div class="info-row">
+        <div>
+          <div class="info-name">SENTBE</div>
+          <div class="info-desc">한국→인니 원화 발송 빠름. 이벤트·쿠폰 여부 확인 권장.</div>
+        </div>
+        <div class="info-val">건별 상이</div>
+      </div>
+      <div class="info-row">
+        <div>
+          <div class="info-name">시중은행 전신송금</div>
+          <div class="info-desc">고액·증빙 서류용으로 적합. 전신료·환율 스프레드 큼.</div>
+        </div>
+        <div class="info-val">고액·증빙용</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">송금 전 체크리스트</h2>
+        <span class="card-meta" id="prog-fx">0 / 3</span>
+      </div>
+      <label class="check-row" data-key="chk_f_limit">
+        <input type="checkbox">
+        <span class="check-text">
+          <div class="check-main">수취인 계좌 일/월 수취한도 확인</div>
+          <div class="check-sub">한도 초과 시 반송·환불 계좌 재입력 번거로움 발생</div>
+        </span>
+      </label>
+      <label class="check-row" data-key="chk_f_name">
+        <input type="checkbox">
+        <span class="check-text">
+          <div class="check-main">수취인 영문 이름·은행코드 철자 일치 확인</div>
+          <div class="check-sub">여권/은행 계좌 명의와 띄어쓰기까지 대조</div>
+        </span>
+      </label>
+      <label class="check-row" data-key="chk_f_net">
+        <input type="checkbox">
+        <span class="check-text">
+          <div class="check-main">수수료 포함 최종 실수령액 비교</div>
+          <div class="check-sub">환율만 보지 말고 도착 금액 기준으로 판단</div>
+        </span>
+      </label>
+    </div>
+
+    <div class="cta-note">환율·송금 정보는 매일 오전 갱신 예정입니다</div>
+  </section>
+
+  <!-- 탭 3: 생활·행정 -->
+  <section class="panel" id="panel-life" role="tabpanel" aria-labelledby="tab-life">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">체류·입국·행정 체크리스트</h2>
+        <span class="card-meta" id="prog-life">0 / 5</span>
+      </div>
+      <label class="check-row" data-key="chk_l_pass">
+        <input type="checkbox">
+        <span class="check-text">
+          <div class="check-main">여권 유효기간 6개월 이상·전자비자 확인</div>
+          <div class="check-sub">입국·출국 전 e-VOA/KITAS 상태 함께 체크</div>
+        </span>
+      </label>
+      <label class="check-row" data-key="chk_l_kitas">
+        <input type="checkbox">
+        <span class="check-text">
+          <div class="check-main">KITAS·근로허가 연장 (만료 30일 전 착수)</div>
+          <div class="check-sub">지연 시 과태료·출국 제한 위험</div>
+        </span>
+      </label>
+      <label class="check-row" data-key="chk_l_npwp">
+        <input type="checkbox">
+        <span class="check-text">
+          <div class="check-main">NPWP(납세번호)·연말 세무신고(SPT) 확인</div>
+          <div class="check-sub">개인 신고 기한 보통 매년 3월 말</div>
+        </span>
+      </label>
+      <label class="check-row" data-key="chk_l_sim">
+        <input type="checkbox">
+        <span class="check-text">
+          <div class="check-main">인니 현지 유심·계좌 활성 상태 유지</div>
+          <div class="check-sub">장기 미충전·미사용 시 번호 회수 주의</div>
+        </span>
+      </label>
+      <label class="check-row" data-key="chk_l_kr">
+        <input type="checkbox">
+        <span class="check-text">
+          <div class="check-main">한국 번호(010) 정지·인증 문자 수신 점검</div>
+          <div class="check-sub">장기체류 시 금융·공공 본인인증 수단 미리 확보</div>
+        </span>
+      </label>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">자카르타 긴급 연락처</h2>
+        <span class="card-meta">누르면 전화</span>
+      </div>
+      <a class="tel-row" href="tel:+622129672555">
+        <div>
+          <div class="info-name">주인도네시아 대한민국 대사관</div>
+          <div class="info-desc">근무시간 중 대표전화 (평일 08:30~17:00)</div>
+        </div>
+        <span class="tel-num">021-2967-2555</span>
+      </a>
+      <a class="tel-row" href="tel:+62811852446">
+        <div>
+          <div class="info-name">대사관 긴급연락처</div>
+          <div class="info-desc">사건·사고 등 근무시간 외·휴일 24시간</div>
+        </div>
+        <span class="tel-num">0811-852-446</span>
+      </a>
+      <a class="tel-row" href="tel:+82232100404">
+        <div>
+          <div class="info-name">영사안전콜센터</div>
+          <div class="info-desc">외교부 365일 24시간 한국어 지원</div>
+        </div>
+        <span class="tel-num">+82-2-3210-0404</span>
+      </a>
+      <p class="footnote">출처: 주인도네시아 대한민국 대사관 (overseas.mofa.go.kr)</p>
+    </div>
+
+    <div class="cta-note">생활·행정 정보는 계속 보완 중입니다</div>
+  </section>
+
+  <!-- 탭 4: 제휴·수익 -->
+  <section class="panel" id="panel-biz" role="tabpanel" aria-labelledby="tab-biz">
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">1. 제휴·추천 서비스</h2>
+        <span class="badge badge-green">수수료형</span>
+      </div>
+      <div class="info-row">
+        <div>
+          <div class="info-name">해외송금 (Wise · SENTBE)</div>
+          <div class="info-desc">본인 초대/추천 링크 연결 시 가입·송금 보너스 적립</div>
+        </div>
+        <div class="info-val" style="color:var(--quiet);">링크 대기</div>
+      </div>
+      <div class="info-row">
+        <div>
+          <div class="info-name">인니 eSIM · 여행자보험</div>
+          <div class="info-desc">출장자·주재원 필수품 제휴 링크 연결 자리</div>
+        </div>
+        <div class="info-val" style="color:var(--quiet);">링크 대기</div>
+      </div>
+      <div class="info-row">
+        <div>
+          <div class="info-name">비자 · 회계 · 법무 대행</div>
+          <div class="info-desc">KITAS·PT 법인·세무신고 추천 파트너 연결</div>
+        </div>
+        <div class="info-val" style="color:var(--quiet);">파트너 대기</div>
+      </div>
+      <div class="cta-note">파트너 입점·추천 링크 연결 준비 중</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">2. 광고·업체 스폰서 자리</h2>
+        <span class="badge badge-amber">B2B 배너</span>
+      </div>
+      <div class="info-row">
+        <div>
+          <div class="info-name">자카르타 건설·자재·인테리어</div>
+          <div class="info-desc">현장·공구·안전용품·설계/시공 업체 추천 노출</div>
+        </div>
+        <div class="info-val" style="color:var(--amber);">입점 모집</div>
+      </div>
+      <div class="info-row">
+        <div>
+          <div class="info-name">통관·물류·비자·부동산</div>
+          <div class="info-desc">한인 기업·주재원 타깃 상단 배너 및 연락처 고정</div>
+        </div>
+        <div class="info-val" style="color:var(--amber);">입점 모집</div>
+      </div>
+      <div class="cta-note">업체 입점·광고 안내문 준비 중</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">3. 유료 자료·상담 연결</h2>
+        <span class="badge badge-green">건당·구독</span>
+      </div>
+      <div class="info-row">
+        <div>
+          <div class="info-name">인니 건설 인허가·계약 체크리스트 PDF</div>
+          <div class="info-desc">PBG·BPJS·PKWT·PPh Final 실무 점검표 패키지</div>
+        </div>
+        <div class="info-val" style="color:var(--quiet);">준비 중</div>
+      </div>
+      <div class="info-row">
+        <div>
+          <div class="info-name">현지 신뢰 업체 연결 상담</div>
+          <div class="info-desc">건설·비자·세무 조건 입력 → 검증 업체 매칭 연결</div>
+        </div>
+        <div class="info-val" style="color:var(--quiet);">준비 중</div>
+      </div>
+      <div class="cta-note">유료 가이드 발간 준비 중</div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">4. 인니 한인·건설 일자리 연결</h2>
+        <span class="badge badge-amber">매칭·공고</span>
+      </div>
+      <div class="info-row">
+        <div>
+          <div class="info-name">건설·현장 인력 구인/구직</div>
+          <div class="info-desc">현장소장·공무·안전(K3)·감리·자재/구매·통역 공고 모음</div>
+        </div>
+        <div class="info-val" style="color:var(--amber);">모집 준비</div>
+      </div>
+      <div class="info-row">
+        <div>
+          <div class="info-name">수익 모델 (기업 등록·소개)</div>
+          <div class="info-desc">기본 공고는 무료 노출 → 상단 강조·추천 매칭·채용 성사 수수료</div>
+        </div>
+        <div class="info-val" style="color:var(--quiet);">수수료·등록비</div>
+      </div>
+      <div class="cta-note">구인·구직 공고 모집 준비 중</div>
+    </div>
+  </section>
+
+  <footer class="page-foot">
+    <p>본 페이지는 공개 정보를 정리한 참고용 자료이며, 법률·세무·송금 자문이 아닙니다. 법규·환율·수수료는 공식 기관과 서비스에서 최신 내용을 확인하세요.</p>
+    <p>출처: Currency.Wiki·XE·Wise(환율 참고), Apple Weather(날씨), 주인도네시아 대한민국 대사관(연락처)</p>
+  </footer>
+</div>
+
+<script>
+(function() {
+  const RATE = 13.8366; // Currency.Wiki live 2026-12-26 09:55 WIB (XE 13.8275, Wise 13.7582)
+
+  // Tabs (sessionStorage per device)
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.panel');
+  function setTab(id) {
+    tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.tab === id ? 'true' : 'false'));
+    panels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + id));
+    try { sessionStorage.setItem('toolkit_tab', id); } catch (e) {}
+  }
+  tabs.forEach(t => t.addEventListener('click', () => setTab(t.dataset.tab)));
+  try {
+    const savedTab = sessionStorage.getItem('toolkit_tab');
+    if (savedTab && document.getElementById('panel-' + savedTab)) setTab(savedTab);
+  } catch (e) {}
+
+  // Checklists (individual localStorage keys)
+  const groups = {
+    const: { el: document.getElementById('prog-const'), items: [] },
+    fx:    { el: document.getElementById('prog-fx'), items: [] },
+    life:  { el: document.getElementById('prog-life'), items: [] }
+  };
+  document.querySelectorAll('.check-row').forEach(row => {
+    const key = row.dataset.key;
+    const cb = row.querySelector('input[type="checkbox"]');
+    const g = key.startsWith('chk_c_') ? groups.const : key.startsWith('chk_f_') ? groups.fx : groups.life;
+    g.items.push(cb);
+    try {
+      const v = localStorage.getItem(key);
+      if (v === '1') {
+        cb.checked = true;
+        row.classList.add('done');
+      }
+    } catch (e) {}
+    cb.addEventListener('change', () => {
+      row.classList.toggle('done', cb.checked);
+      try {
+        if (cb.checked) localStorage.setItem(key, '1');
+        else localStorage.removeItem(key);
+      } catch (e) {}
+      updateProgress();
+    });
+  });
+  function updateProgress() {
+    Object.values(groups).forEach(g => {
+      const done = g.items.filter(i => i.checked).length;
+      if (g.el) g.el.textContent = done + ' / ' + g.items.length;
+    });
+  }
+  updateProgress();
+
+  // Currency converter
+  let mode = 'krw'; // 'krw' -> IDR, 'idr' -> KRW
+  const inEl = document.getElementById('calc-in');
+  const outEl = document.getElementById('calc-out');
+  const inCur = document.getElementById('in-cur');
+  const outCur = document.getElementById('out-cur');
+  const dirLabel = document.getElementById('calc-dir-label');
+
+  function fmt(n) {
+    if (!isFinite(n) || n <= 0) return '0';
+    return Math.round(n).toLocaleString('ko-KR');
+  }
+  function renderCalc() {
+    const v = parseFloat(inEl.value);
+    if (mode === 'krw') {
+      inCur.textContent = 'KRW';
+      outCur.textContent = 'IDR';
+      dirLabel.textContent = '원 → 루피아';
+      outEl.textContent = fmt(v * RATE);
+    } else {
+      inCur.textContent = 'IDR';
+      outCur.textContent = 'KRW';
+      dirLabel.textContent = '루피아 → 원';
+      outEl.textContent = fmt(v / RATE);
+    }
+  }
+  inEl.addEventListener('input', renderCalc);
+  document.getElementById('btn-swap').addEventListener('click', () => {
+    mode = mode === 'krw' ? 'idr' : 'krw';
+    renderCalc();
+  });
+  document.querySelectorAll('[data-preset]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      mode = btn.dataset.mode;
+      inEl.value = btn.dataset.preset;
+      renderCalc();
+    });
+  });
+  renderCalc();
+})();
+</script>
+</body>
+</html>
